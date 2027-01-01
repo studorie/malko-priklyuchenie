@@ -146,7 +146,11 @@ function dodgeNoButton(pointer = lastPointer) {
   const maxX = Math.max(minX, window.innerWidth - buttonWidth - screenPadding);
   const minY = Math.min(screenPadding, Math.max(0, window.innerHeight - buttonHeight));
   const maxY = Math.max(minY, window.innerHeight - buttonHeight - screenPadding);
-  const yesBounds = yesButton.getBoundingClientRect();
+  const protectedBounds = [
+    yesButton.getBoundingClientRect(),
+    openLoveDialog.getBoundingClientRect(),
+    languageSwitch.getBoundingClientRect(),
+  ];
   let destinations = [];
   let safestDestination = null;
 
@@ -156,10 +160,12 @@ function dodgeNoButton(pointer = lastPointer) {
     const top = minY + Math.random() * (maxY - minY);
     const distance = distanceFromButton(pointer.x, pointer.y, left, top, buttonWidth, buttonHeight);
     const hop = Math.hypot(left - current.left, top - current.top);
-    const overlapsYes = left < yesBounds.right && left + buttonWidth > yesBounds.left
-      && top < yesBounds.bottom && top + buttonHeight > yesBounds.top;
+    const overlapsProtected = protectedBounds.some((bounds) => (
+      left < bounds.right && left + buttonWidth > bounds.left
+      && top < bounds.bottom && top + buttonHeight > bounds.top
+    ));
 
-    if (overlapsYes) continue;
+    if (overlapsProtected) continue;
     if (!safestDestination || distance > safestDestination.distance) safestDestination = { left, top, distance };
     if (distance >= safeDistance && hop >= 150) destinations.push({ left, top });
   }
