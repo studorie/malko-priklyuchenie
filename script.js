@@ -4,13 +4,16 @@ const note = document.querySelector('#tiny-note');
 const gate = document.querySelector('#language-gate');
 const languageSwitch = document.querySelector('#language-switch');
 const invitation = document.querySelector('.invite-card');
+const loveDialog = document.querySelector('#love-dialog');
+const openLoveDialog = document.querySelector('#love-list-open');
+const closeLoveDialog = document.querySelector('#love-list-close');
 const safeDistance = 190;
 const pointerTriggerDistance = 75;
 const screenPadding = 22;
 
 const translations = {
   en: {
-    code: 'EN', pageTitle: 'A little question for my future 💗', gateKicker: 'A LITTLE NOTE FOR YOU', gateTitle: 'Choose your language', gateIntro: 'Pick the language that feels like home 💗', gateFootnote: 'You can change it anytime ✨',
+    code: 'EN', pageTitle: 'A little question for my future 💗', gateKicker: 'A LITTLE NOTE FOR YOU', gateTitle: 'Choose your language', gateIntro: 'Pick the language that feels like home 💗', gateFootnote: 'You can change it anytime ✨', loveListButton: 'Tap here to get the answer of your tiktok', loveListTitle: 'Things I love about you ❤️', loveListClose: 'Close the love list',
     topline: 'AN INVITATION, JUST FOR YOU', eyebrow: 'TO MY FUTURE ✉', headline: 'My future, will you<br class="desktop-break" /> come with me?',
     question: 'Are you still up for the <strong>Harry Potter café shop</strong> and the <strong>zoo</strong> with me?', planAria: 'Our plan', planLabel: 'OUR LITTLE DATE', date: 'Wednesday, January 6 <span class="plan-dot">·</span> 3:00 PM',
     choosePrompt: 'Pick your answer, future 💌', choiceAria: 'Choose your answer', yes: 'Yes!', no: 'No', noAria: 'No (catch me if you can!)', initialNote: 'P.S. There may be butterflies, raspberries & Hello Kitty-level cuteness ✨', madeWithLove: 'made with a little love', footer: 'A tiny adventure with my favourite person',
@@ -18,7 +21,7 @@ const translations = {
     yayHeadline: 'Yay! It’s a date,<br />my future!', yayQuestion: 'I can’t wait for a magical café, the zoo, and an afternoon with you 💗', dateLabel: 'IT’S A DATE!', yayNote: 'You just made this raspberry-powered heart very happy ✨', yayButton: 'Can’t wait!'
   },
   ro: {
-    code: 'RO', pageTitle: 'O întrebare pentru viitorul meu 💗', gateKicker: 'UN MIC BILEȚEL PENTRU TINE', gateTitle: 'Alege limba', gateIntro: 'Alege limba care îți face inima să zâmbească 💗', gateFootnote: 'O poți schimba oricând ✨',
+    code: 'RO', pageTitle: 'O întrebare pentru viitorul meu 💗', gateKicker: 'UN MIC BILEȚEL PENTRU TINE', gateTitle: 'Alege limba', gateIntro: 'Alege limba care îți face inima să zâmbească 💗', gateFootnote: 'O poți schimba oricând ✨', loveListButton: 'Apasă aici pentru răspunsul de pe TikTok', loveListTitle: 'Lucrurile pe care le iubesc la tine ❤️', loveListClose: 'Închide lista',
     topline: 'O INVITAȚIE, DOAR PENTRU TINE', eyebrow: 'PENTRU VIITORUL MEU ✉', headline: 'Viitorul meu, vrei<br class="desktop-break" /> să vii cu mine?',
     question: 'Mai vrei să mergem împreună la <strong>cafeneaua Harry Potter</strong> și la <strong>grădina zoologică</strong>?', planAria: 'Planul nostru', planLabel: 'MICA NOASTRĂ ÎNTÂLNIRE', date: 'Miercuri, 6 ianuarie <span class="plan-dot">·</span> 15:00',
     choosePrompt: 'Alege răspunsul, viitorul meu 💌', choiceAria: 'Alege răspunsul', yes: 'Da!', no: 'Nu', noAria: 'Nu (prinde-mă dacă poți!)', initialNote: 'P.S. S-ar putea să apară fluturi, zmeură și multă drăgălășenie Hello Kitty ✨', madeWithLove: 'făcut cu puțină dragoste', footer: 'O mică aventură cu persoana mea preferată',
@@ -26,7 +29,7 @@ const translations = {
     yayHeadline: 'Yeeey! Avem întâlnire,<br />viitorul meu!', yayQuestion: 'Abia aștept cafeneaua magică, grădina zoologică și o după-amiază cu tine 💗', dateLabel: 'AVEM ÎNTÂLNIRE!', yayNote: 'Tocmai ai făcut această inimă cu aromă de zmeură foarte fericită ✨', yayButton: 'Abia aștept!'
   },
   bg: {
-    code: 'BG', pageTitle: 'Един въпрос за моето бъдеще 💗', gateKicker: 'МАЛКА БЕЛЕЖКА ЗА ТЕБ', gateTitle: 'Избери език', gateIntro: 'Избери езика, който ти е най-близък 💗', gateFootnote: 'Можеш да го смениш по всяко време ✨',
+    code: 'BG', pageTitle: 'Един въпрос за моето бъдеще 💗', gateKicker: 'МАЛКА БЕЛЕЖКА ЗА ТЕБ', gateTitle: 'Избери език', gateIntro: 'Избери езика, който ти е най-близък 💗', gateFootnote: 'Можеш да го смениш по всяко време ✨', loveListButton: 'Натисни тук за отговора от TikTok', loveListTitle: 'Нещата, които обичам в теб ❤️', loveListClose: 'Затвори списъка',
     topline: 'ПОКАНА, САМО ЗА ТЕБ', eyebrow: 'ЗА МОЕТО БЪДЕЩЕ ✉', headline: 'Бъдеще мое, ще<br class="desktop-break" /> дойдеш ли с мен?',
     question: 'Още ли искаш да отидем заедно в <strong>кафенето на Хари Потър</strong> и в <strong>зоопарка</strong>?', planAria: 'Нашият план', planLabel: 'НАШАТА МАЛКА СРЕЩА', date: 'Сряда, 6 януари <span class="plan-dot">·</span> 15:00 ч.',
     choosePrompt: 'Избери отговора си, мое бъдеще 💌', choiceAria: 'Избери отговор', yes: 'Да!', no: 'Не', noAria: 'Не (хвани ме, ако можеш!)', initialNote: 'P.S. Може да има пеперуди, малини и много сладост като Hello Kitty ✨', madeWithLove: 'направено с мъничко любов', footer: 'Малко приключение с любимия ми човек',
@@ -115,6 +118,12 @@ languageSwitch.addEventListener('click', () => {
   noButton.inert = true;
   document.body.classList.add('language-pending');
   document.querySelector(`.language-option[data-language="${currentLanguage}"]`).focus({ preventScroll: true });
+});
+
+openLoveDialog.addEventListener('click', () => loveDialog.showModal());
+closeLoveDialog.addEventListener('click', () => loveDialog.close());
+loveDialog.addEventListener('click', (event) => {
+  if (event.target === loveDialog) loveDialog.close();
 });
 
 function distanceFromButton(x, y, left, top, width, height) {
